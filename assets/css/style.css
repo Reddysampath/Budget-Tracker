@@ -1,0 +1,270 @@
+:root {
+    --bg-1: #f6f8ff;
+    --bg-2: #eef3ff;
+    --surface: #ffffff;
+    --text: #1b2440;
+    --muted: #5c6788;
+    --income: #0f9d58;
+    --expense: #cf3c3c;
+    --accent: #1f6feb;
+    --border: #dbe3f5;
+    --shadow: 0 10px 28px rgba(20, 31, 68, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    min-height: 100vh;
+}
+
+.bg-decor {
+    position: fixed;
+    width: 480px;
+    height: 480px;
+    right: -120px;
+    top: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(31, 111, 235, 0.28), transparent 70%);
+    pointer-events: none;
+}
+
+.app-shell {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 2rem auto 3rem;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 2vw, 2.5rem);
+}
+
+.hero p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+}
+
+.flash {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: #eef6ff;
+    border: 1px solid #c9ddff;
+    color: #1e447f;
+}
+
+.flash.error {
+    background: #fff1f1;
+    border-color: #ffcaca;
+    color: #9f1f1f;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.card p {
+    margin: 0.45rem 0 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.card.income p,
+.pill.income {
+    color: var(--income);
+}
+
+.card.expense p,
+.pill.expense {
+    color: var(--expense);
+}
+
+.balance.negative p {
+    color: var(--expense);
+}
+
+.balance.positive p {
+    color: var(--income);
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    margin: 1rem 0;
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.9rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem 0.75rem;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid rgba(31, 111, 235, 0.2);
+    border-color: var(--accent);
+}
+
+.form-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn.ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn.small {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.86rem;
+}
+
+.btn.danger {
+    background: var(--expense);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 0.6rem;
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+th {
+    color: var(--muted);
+}
+
+.pill {
+    font-weight: 700;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+}
+
+.welcome-line {
+    margin: 0.5rem 0 1rem;
+}
+
+.auth-panel {
+    width: min(460px, 100%);
+    margin: 3rem auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+}
+
+.auth-panel h1 {
+    margin: 0;
+}
+
+.auth-panel p {
+    color: var(--muted);
+}
+
+.auth-form {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.auth-link {
+    margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+    .app-shell {
+        width: calc(100% - 1rem);
+        margin: 1rem auto 1.5rem;
+    }
+
+    th,
+    td {
+        font-size: 0.84rem;
+    }
+}
